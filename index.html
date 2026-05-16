@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahjong Han</title>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="container-fluid game-page py-3 py-lg-4">
+    <section class="game-shell">
+
+      <section class="game-layout mt-3">
+        <header class="game-header-2col">
+          <div class="header-col-span">
+            <h1 class="game-title mb-1">Mahjong Han</h1>
+            <p class="game-subtitle mb-0">Соединяй свободные одинаковые фишки и очищай пирамиду.</p>
+          </div>
+        </header>
+        <aside class="panel stats-panel">
+          <section class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Очки</div>
+              <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Осталось<br>фишек</div>
+              <div class="stat-value" id="tilesLeft">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Время</div>
+              <div class="stat-value" id="timer">00:00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Доступно<br>пар</div>
+              <div class="stat-value" id="pairsCount">0</div>
+            </div>
+          </section>
+        </aside>
+        <aside class="panel controls-panel">
+          <button id="newGameBtn" class="btn btn-warning icon-btn" title="Новая игра" data-tooltip="Новая игра" aria-label="Новая игра">🎮</button>
+          <button id="hintBtn" class="btn btn-outline-light icon-btn" title="Подсказка" data-tooltip="Подсказка" aria-label="Подсказка">💡</button>
+          <button id="shuffleBtn" class="btn btn-outline-light icon-btn" title="Перемешать" data-tooltip="Перемешать" aria-label="Перемешать">🔀</button>
+          <button id="symbolSetBtn" class="btn btn-outline-success icon-btn" title="Набор: Классика" data-tooltip="Набор: Классика" aria-label="Набор: Классика">🀄</button>
+          <button id="scaleToggleBtn" class="btn btn-outline-secondary icon-btn" title="Масштаб: FIT" data-tooltip="Масштаб: FIT" aria-label="Масштаб: FIT">🔍</button>
+          <button id="soundBtn" class="btn btn-outline-info icon-btn" title="Звук: ВКЛ" data-tooltip="Звук: ВКЛ" aria-label="Звук: ВКЛ">🔊</button>
+          <button id="ruleBtn" class="btn btn-outline-warning icon-btn" type="button" title="Правило: можно взять только свободную фишку. Свободная фишка не перекрыта сверху и имеет хотя бы одну открытую сторону." data-tooltip="Правило: можно взять только свободную фишку. Свободная фишка не перекрыта сверху и имеет хотя бы одну открытую сторону." aria-label="Правила">❓</button>
+        </aside>
+        <section class="panel board-panel">
+          <section class="board-wrap">
+            <div class="board-perspective">
+              <div id="board" class="mahjong-board" aria-label="Игровое поле маджонг"></div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal fade" id="messageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content message-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="messageTitle"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <p id="messageText" class="mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/jquery/jquery-3.7.1.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
